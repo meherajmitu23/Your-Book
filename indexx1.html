@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoiGhor - ইবুক প্রকাশ করুন</title>
+<style>
+:root{--bg:#0b0b1a;--card:#ffffff10;--line:#ffffff22;--tx:#f4f4ff;--mu:#a9a9c8;--a:#7c5cff;--b:#ff5ca8;--c:#22d3ee}
+.light{--bg:#f6f5ff;--card:#ffffffcc;--line:#00000018;--tx:#17162b;--mu:#5d5b7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Hind Siliguri',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;transition:background .4s}
+.blob{position:fixed;width:45vmax;height:45vmax;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:float 14s ease-in-out infinite alternate}
+.blob.one{background:var(--a);top:-15vmax;left:-10vmax}.blob.two{background:var(--b);bottom:-20vmax;right:-10vmax;animation-delay:-7s}.blob.three{background:var(--c);top:40%;left:50%;width:25vmax;height:25vmax;animation-delay:-3s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 5%;position:sticky;top:0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}
+.logo{font-size:1.5rem;font-weight:800}.grad{background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300%}}
+button,.btn{border:0;border-radius:99px;padding:10px 18px;font:600 .95rem inherit;font-family:inherit;cursor:pointer;color:#fff;background:linear-gradient(120deg,var(--a),var(--b));transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #7c5cff66}button:disabled{opacity:.6;cursor:wait}
+.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+header{text-align:center;padding:70px 5% 30px;animation:up .8s both}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.25}header p{color:var(--mu);margin:14px auto 24px;max-width:560px}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+input,textarea,select{width:100%;padding:12px 14px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--a)}
+#search{display:block;max-width:520px;margin:28px auto 0}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;padding:20px 5% 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;animation:up .6s both;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 40px #0006}
+.cover{aspect-ratio:3/4;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;font-size:1.2rem;color:#fff;background-size:cover;background-position:center;margin-bottom:10px}
+.meta{color:var(--mu);font-size:.85rem}.tag{font-weight:700;color:var(--c)}
+dialog{margin:auto;width:min(560px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg);color:var(--tx)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.x{float:right;padding:6px 12px}.full{width:100%;margin-top:14px}
+.read{white-space:pre-wrap;line-height:1.85;margin-top:16px}
+.pay{border-radius:16px;padding:20px;margin-top:14px;color:#fff;background:linear-gradient(135deg,#312e81,var(--a),var(--b));font-family:monospace;font-size:1.1rem;line-height:2}
+.spin{width:54px;height:54px;border:5px solid var(--line);border-top-color:var(--a);border-radius:50%;margin:30px auto;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.ok{font-size:4rem;text-align:center;animation:pop .5s}
+.conf{position:fixed;top:-10px;width:9px;height:14px;z-index:99;animation:fall 2.2s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+#mode{text-align:center;color:var(--mu);font-size:.85rem;padding:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
+<nav>
+  <div class="logo grad">📚 BoiGhor</div>
+  <div>
+    <button class="ghost" id="theme" aria-label="theme">🌓</button>
+    <button id="pub">+ প্রকাশ করুন</button>
+    <button class="ghost" id="auth">লগইন</button>
+  </div>
+</nav>
+<header>
+  <h1>আপনার গল্প,<br><span class="grad">সবার কাছে</span></h1>
+  <p>অ্যাকাউন্ট খুলুন, ইবুক লিখুন, আর এক ক্লিকে প্রকাশ করুন।</p>
+  <button id="pub2">লেখা শুরু করুন ✨</button>
+  <input id="search" placeholder="🔍 বই বা লেখকের নাম খুঁজুন">
+</header>
+<main id="grid"></main>
+<div id="mode"></div>
+<dialog id="dlg"></dialog>
+
+<script type="module">
+// ===== ধাপ: Firebase console থেকে পাওয়া config এখানে বসান =====
+const firebaseConfig = {
+  apiKey: "AIzaSyAoQ0m_YpB7Mm4RTFmdGn5On8T9rU1HxUs",
+  authDomain: "AIzaSyAoQ0m_YpB7Mm4RTFmdGn5On8T9rU1HxUs",
+  projectId: "your-book-100dd",
+  appId: "1:113064383445:web:0494c35c64c7c99301e35c"
+};
+const ADMIN_UID = ""; // আপনার নিজের User UID (সবার বই মুছতে পারবেন)
+// =============================================================
+
+const $ = id => document.getElementById(id);
+const dlg = $("dlg");
+let user = null, books = [], store;
+
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids.filter(k => k !== null));
+  return e;
+}
+const safeUrl = u => /^https:\/\/[^\s"')]+$/.test(u || "") ? u : "";
+
+async function firebaseStore() {
+  const base = "https://www.gstatic.com/firebasejs/10.12.0/firebase-";
+  const [{ initializeApp }, A, F] = await Promise.all(
+    ["app", "auth", "firestore"].map(n => import(base + n + ".js")));
+  const app = initializeApp(firebaseConfig), auth = A.getAuth(app), db = F.getFirestore(app);
+  return {
+    watch: cb => A.onAuthStateChanged(auth, u => cb(u && { uid: u.uid, name: u.displayName || u.email.split("@")[0] })),
+    async signup(name, email, pass) {
+      const c = await A.createUserWithEmailAndPassword(auth, email, pass);
+      await A.updateProfile(c.user, { displayName: name });
+      user = { uid: c.user.uid, name }; header();
+    },
+    login: (email, pass) => A.signInWithEmailAndPassword(auth, email, pass),
+    logout: () => A.signOut(auth),
+    async list() {
+      const s = await F.getDocs(F.query(F.collection(db, "books"), F.orderBy("at", "desc"), F.limit(100)));
+      return s.docs.map(d => ({ id: d.id, ...d.data() }));
+    },
+    async add(meta, text) {
+      const ref = F.doc(F.collection(db, "books")), batch = F.writeBatch(db);
+      batch.set(ref, meta);
+      batch.set(F.doc(db, "contents", ref.id), { uid: meta.uid, text });
+      await batch.commit();
+    },
+    async text(id) { const d = await F.getDoc(F.doc(db, "contents", id)); return d.data()?.text || ""; },
+    async remove(id) {
+      const batch = F.writeBatch(db);
+      batch.delete(F.doc(db, "books", id)); batch.delete(F.doc(db, "contents", id));
+      await batch.commit();
+    }
+  };
+}
+
+// Firebase বসানোর আগে পরীক্ষার জন্য: সব শুধু এই ডিভাইসে থাকে, পাসওয়ার্ড যাচাই বা সেভ হয় না
+function demoStore() {
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const set = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  let cb;
+  const enter = (name, email) => { const u = { uid: email.toLowerCase(), name }; set("bg_user", u); cb(u); };
+  return {
+    watch: f => { cb = f; f(get("bg_user", null)); },
+    signup: async (name, email) => enter(name, email),
+    login: async email => enter(email.split("@")[0], email),
+    logout: async () => { set("bg_user", null); cb(null); },
+    list: async () => get("bg_books", []),
+    add: async (meta, text) => set("bg_books", [{ ...meta, id: String(Date.now()), text }, ...get("bg_books", [])]),
+    text: async id => get("bg_books", []).find(b => b.id === id)?.text || "",
+    remove: async id => set("bg_books", get("bg_books", []).filter(b => b.id !== id))
+  };
+}
+
+function open(...kids) {
+  dlg.replaceChildren(el("button", { className: "ghost x", textContent: "✕", onclick: () => dlg.close() }), ...kids);
+  if (!dlg.open) dlg.showModal();
+}
+const field = (type, placeholder, extra = {}) => el(type === "textarea" ? "textarea" : "input",
+  { ...(type === "textarea" ? {} : { type }), placeholder, ...extra });
+
+function form(title, fields, label, action, ...after) {
+  const err = el("p", { className: "meta" });
+  const btn = el("button", { className: "full", textContent: label });
+  const f = el("form", {}, el("h2", { textContent: title }), ...fields, btn, err);
+  f.onsubmit = async e => {
+    e.preventDefault(); btn.disabled = true; err.textContent = "";
+    try { await action(); } catch (x) { err.textContent = "⚠️ হয়নি: " + (x.code || x.message); }
+    btn.disabled = false;
+  };
+  open(f, ...after);
+}
+
+function authForm(signup) {
+  const name = field("text", "আপনার নাম", { required: true, maxLength: 40 });
+  const email = field("email", "ইমেইল", { required: true });
+  const pass = field("password", "পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)", { required: true, minLength: 6 });
+  form(signup ? "নতুন অ্যাকাউন্ট" : "লগইন", signup ? [name, email, pass] : [email, pass],
+    signup ? "অ্যাকাউন্ট খুলুন" : "ঢুকুন",
+    async () => {
+      if (signup) await store.signup(name.value.trim(), email.value, pass.value);
+      else await store.login(email.value, pass.value);
+      dlg.close();
+    },
+    el("button", { className: "ghost full", textContent: signup ? "অ্যাকাউন্ট আছে? লগইন" : "নতুন? অ্যাকাউন্ট খুলুন", onclick: () => authForm(!signup) }));
+}
+
+function publishForm() {
+  if (!user) return authForm(true);
+  const title = field("text", "বইয়ের নাম", { required: true, maxLength: 100 });
+  const about = field("text", "ছোট বিবরণ", { required: true, maxLength: 250 });
+  const cover = field("url", "কভার ছবির লিংক (https, ঐচ্ছিক)");
+  const pdf = field("url", "PDF লিংক, যেমন Google Drive (ঐচ্ছিক)");
+  const price = field("number", "ডেমো দাম ৳ (০ = ফ্রি)", { min: 0, max: 9999, step: 1 });
+  const text = field("textarea", "এখানে বই লিখুন বা পেস্ট করুন...", { required: true, rows: 9, maxLength: 200000 });
+  const own = field("checkbox", "", { required: true });
+  own.style.width = "auto";
+  form("ইবুক প্রকাশ", [title, about, cover, pdf, price, text,
+    el("label", { className: "meta" }, own, " এটি আমার নিজের লেখা, অথবা প্রকাশের অনুমতি আছে")],
+    "প্রকাশ করুন 🚀",
+    async () => {
+      await store.add({ uid: user.uid, author: user.name, title: title.value.trim(), about: about.value.trim(),
+        cover: safeUrl(cover.value), pdf: safeUrl(pdf.value), price: Math.floor(Number(price.value) || 0), at: Date.now() }, text.value);
+      dlg.close(); party(); await load();
+    });
+}
+
+const paidKey = b => `bg_paid_${user?.uid}_${b.id}`;
+
+function checkout(b) {
+  const card = el("div", { className: "pay" }, el("div", { textContent: "FunPay · DEMO" }),
+    el("div", { textContent: "0000 0000 0000 0000" }), el("div", { textContent: user.name + " · খেলনা কার্ড" }));
+  const pay = el("button", { className: "full", textContent: `৳${b.price} নকল পেমেন্ট করুন` });
+  pay.onclick = () => {
+    open(el("h2", { textContent: "প্রসেস হচ্ছে..." }), el("div", { className: "spin" }));
+    setTimeout(() => {
+      localStorage.setItem(paidKey(b), "1"); party();
+      open(el("div", { className: "ok", textContent: "✅" }), el("h2", { textContent: "ডেমো পেমেন্ট সফল!" }),
+        el("p", { className: "meta", textContent: "কোনো টাকা কাটা হয়নি। লেনদেন নম্বর: DEMO-" + Date.now().toString(36).toUpperCase() }),
+        el("button", { className: "full", textContent: "বই পড়ুন 📖", onclick: () => view(b) }));
+    }, 1800);
+  };
+  open(el("h2", { textContent: "💳 ডেমো চেকআউট" }),
+    el("p", { className: "meta", textContent: "শুধু মজার জন্য। আসল টাকা নেওয়া হয় না, আসল কার্ড বা PIN দিতে হয় না।" }), card, pay);
+}
+
+async function view(b) {
+  const locked = b.price > 0 && b.uid !== user?.uid && !(user && localStorage.getItem(paidKey(b)));
+  const parts = [el("h2", { textContent: b.title }), el("p", { className: "meta", textContent: "লেখক: " + b.author }),
+    el("p", { textContent: b.about })];
+  if (locked) {
+    parts.push(el("button", { className: "full", textContent: `🔒 ৳${b.price} দিয়ে আনলক (ডেমো)`, onclick: () => user ? checkout(b) : authForm(true) }));
+  } else {
+    if (safeUrl(b.pdf)) parts.push(el("a", { className: "btn full", textContent: "⬇️ PDF খুলুন", href: b.pdf, target: "_blank", rel: "noopener noreferrer" }));
+    parts.push(el("div", { className: "read", textContent: await store.text(b.id) }));
+  }
+  if (user && (user.uid === b.uid || user.uid === ADMIN_UID))
+    parts.push(el("button", { className: "ghost full", textContent: "🗑️ বই মুছুন", onclick: async () => {
+      if (confirm("সত্যিই মুছবেন?")) { await store.remove(b.id); dlg.close(); await load(); }
+    } }));
+  open(...parts);
+}
+
+function draw() {
+  const q = $("search").value.toLowerCase();
+  const list = books.filter(b => (b.title + " " + b.author).toLowerCase().includes(q));
+  $("grid").replaceChildren(...list.map((b, i) => {
+    const cover = el("div", { className: "cover", textContent: safeUrl(b.cover) ? "" : b.title });
+    const h = [...b.title].reduce((n, c) => n + c.codePointAt(0), 0) % 360;
+    cover.style.backgroundImage = safeUrl(b.cover) ? `url("${b.cover}")` : `linear-gradient(150deg,hsl(${h} 75% 55%),hsl(${h + 70} 75% 35%))`;
+    const card = el("article", { className: "card", tabIndex: 0, onclick: () => view(b), onkeydown: e => e.key === "Enter" && view(b) },
+      cover, el("h3", { textContent: b.title }), el("p", { className: "meta", textContent: b.author }),
+      el("p", { className: "tag", textContent: b.price > 0 ? "৳" + b.price + " (ডেমো)" : "ফ্রি" }));
+    card.style.animationDelay = Math.min(i, 12) * 70 + "ms";
+    return card;
+  }));
+  if (!list.length) $("grid").append(el("p", { className: "meta", textContent: "এখনো কোনো বই নেই। প্রথম বইটি আপনিই প্রকাশ করুন!" }));
+}
+async function load() { books = await store.list(); draw(); }
+function header() { $("auth").textContent = user ? `লগআউট (${user.name})` : "লগইন"; }
+function party() {
+  for (let i = 0; i < 80; i++) {
+    const c = el("i", { className: "conf" });
+    Object.assign(c.style, { left: Math.random() * 100 + "vw", background: `hsl(${Math.random() * 360} 90% 60%)`, animationDelay: Math.random() * .6 + "s" });
+    (dlg.open ? dlg : document.body).append(c); setTimeout(() => c.remove(), 3000);
+  }
+}
+
+$("theme").onclick = () => document.body.classList.toggle("light");
+$("search").oninput = draw;
+$("pub").onclick = $("pub2").onclick = publishForm;
+$("auth").onclick = () => user ? store.logout() : authForm(false);
+
+try {
+  store = firebaseConfig.apiKey ? await firebaseStore() : demoStore();
+  if (!firebaseConfig.apiKey) $("mode").textContent = "⚙️ টেস্ট মোড: বই ও অ্যাকাউন্ট শুধু এই ডিভাইসে থাকছে";
+  store.watch(u => { user = u; header(); });
+  await load();
+} catch (e) { $("mode").textContent = "সংযোগ সমস্যা: " + e.message; }
+</script>
+</body>
+</html>
